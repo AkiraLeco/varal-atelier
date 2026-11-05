@@ -1,0 +1,16 @@
+{
+  "name": "varal-atelier",
+  "version": "1.0.0",
+  "description": "Loja virtual de roupas femininas, masculinas e unissex (Node.js, sem dependências).",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

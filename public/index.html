@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Varal Atelier</title>
+  <meta name="description" content="Roupas femininas, masculinas e unissex em fibras nobres, feitas à mão em pequenos lotes no Brasil.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235C1F2B'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' text-anchor='middle' fill='%23F4F1EC'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="announce" role="note">
+    <div class="wrap">Frete grátis acima de R$ 900 &nbsp;·&nbsp; Até 6x sem juros &nbsp;·&nbsp; 5% off no Pix</div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <button class="tool menu-btn" type="button" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h10"/></svg>
+      </button>
+      <nav class="mast-nav" aria-label="Departamentos">
+        <button type="button" data-g="F">Mulher</button>
+        <button type="button" data-g="M">Homem</button>
+        <button type="button" data-g="U">Unissex</button>
+        <button type="button" data-g="todos" data-sort="novidades">Novidades</button>
+      </nav>
+      <a class="wordmark" href="/" aria-label="Varal Atelier, página inicial">
+        <span>VARAL</span><small>Atelier · Belo Horizonte</small>
+      </a>
+      <div class="mast-tools">
+        <button class="tool" type="button" id="searchToggle" aria-label="Buscar" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        </button>
+        <button class="tool" type="button" id="favToggle" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 6.8a4.1 4.1 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+          <span class="count" id="favCount" hidden>0</span>
+        </button>
+        <button class="tool" type="button" id="bagToggle" aria-label="Sacola">
+          <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+          <span class="count" id="bagCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+    <div class="searchbar" id="searchbar" hidden>
+      <div class="wrap">
+        <input id="searchInput" type="search" placeholder="Buscar por peça, tecido ou cor" aria-label="Buscar por peça, tecido ou cor" autocomplete="off">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Coleção Primavera · Verão 2026</p>
+          <h1>O luxo <em>do que</em> dura.</h1>
+          <p class="lede">Linho europeu, seda pura e algodão Pima, cortados e costurados à mão em lotes de no máximo quarenta peças. Para ela, para ele e para quem divide o armário.</p>
+          <div class="hero-cta">
+            <button class="btn btn-solid" type="button" data-jump="F">Coleção feminina</button>
+            <button class="btn btn-line" type="button" data-jump="M">Coleção masculina</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <figure class="plate plate-a" id="heroA"><figcaption>Vestido Aurora · Linho</figcaption></figure>
+          <figure class="plate plate-b" id="heroB"><figcaption>Camisa Tiradentes · Linho</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <div class="wrap manifesto-grid">
+        <div><span class="num">40</span><p>peças por lote, no máximo, numeradas na etiqueta</p></div>
+        <div><span class="num">100%</span><p>fibras naturais ou de origem rastreada</p></div>
+        <div><span class="num">30</span><p>dias para trocar, com coleta grátis na sua casa</p></div>
+        <div><span class="num">6x</span><p>sem juros no cartão, ou 5% de desconto no Pix</p></div>
+      </div>
+    </section>
+
+    <section class="edits">
+      <div class="wrap edits-grid">
+        <button class="edit" type="button" data-jump="F">
+          <span class="edit-art" id="editF"></span>
+          <span class="edit-text"><span class="kicker">Para ela</span><span class="edit-title">Mulher</span><span class="edit-link">Ver a coleção</span></span>
+        </button>
+        <button class="edit" type="button" data-jump="M">
+          <span class="edit-art" id="editM"></span>
+          <span class="edit-text"><span class="kicker">Para ele</span><span class="edit-title">Homem</span><span class="edit-link">Ver a coleção</span></span>
+        </button>
+        <button class="edit" type="button" data-jump="U">
+          <span class="edit-art" id="editU"></span>
+          <span class="edit-text"><span class="kicker">Para todos</span><span class="edit-title">Unissex</span><span class="edit-link">Ver a coleção</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="shop" id="loja">
+      <div class="wrap">
+        <div class="shop-head">
+          <div>
+            <p class="kicker" id="shopKicker">A coleção</p>
+            <h2 id="shopTitle">Todas as peças</h2>
+          </div>
+          <div class="shop-controls">
+            <span class="result-count" id="resultCount"></span>
+            <label class="select">
+              <span>Ordenar</span>
+              <select id="sortSelect">
+                <option value="relevancia">Mais desejados</option>
+                <option value="novidades">Novidades</option>
+                <option value="menor-preco">Menor preço</option>
+                <option value="maior-preco">Maior preço</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="tabs" id="genderTabs" role="group" aria-label="Departamento">
+          <button type="button" data-g="todos">Tudo</button>
+          <button type="button" data-g="F">Mulher</button>
+          <button type="button" data-g="M">Homem</button>
+          <button type="button" data-g="U">Unissex</button>
+        </div>
+        <div class="cats" id="cats" role="group" aria-label="Categoria"></div>
+        <div class="products" id="products" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="atelier">
+      <div class="wrap atelier-grid">
+        <div class="atelier-art" id="atelierArt" aria-hidden="true"></div>
+        <div class="atelier-copy">
+          <p class="kicker">O ateliê</p>
+          <h2>Feito devagar, <em>para durar.</em></h2>
+          <p>Nosso ateliê fica no bairro Santa Tereza, em Belo Horizonte. Cada peça passa pelas mãos de uma única costureira, do corte ao arremate, e leva na etiqueta o nome de quem a fez e o número do lote.</p>
+          <p>Trabalhamos com tecelagens que conhecemos pelo nome: linho da Bélgica, seda de Bastos (SP) e algodão orgânico do sertão da Paraíba.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <span class="wordmark-sm">VARAL</span>
+        <p>Receba os lançamentos antes de todo mundo. Uma carta por mês, sem excesso.</p>
+        <form class="newsletter" id="newsletter" novalidate>
+          <input id="newsEmail" type="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required>
+          <button class="btn btn-solid" type="submit">Assinar</button>
+        </form>
+        <p class="form-msg" id="newsMsg" role="status"></p>
+      </div>
+      <div><h3>Comprar</h3><ul><li>Mulher</li><li>Homem</li><li>Unissex</li><li>Cartão-presente</li></ul></div>
+      <div><h3>Atendimento</h3><ul><li>Guia de medidas</li><li>Trocas e devoluções</li><li>Cuidados com as peças</li><li>Prazos de entrega</li></ul></div>
+      <div><h3>Ateliê</h3><ul><li>Rua Mármore, 410 · Santa Tereza</li><li>Belo Horizonte · MG</li><li>(31) 3333-0410</li><li>atendimento@varalatelier.com.br</li></ul></div>
+    </div>
+    <div class="wrap foot-legal">
+      <span>© 2026 Varal Atelier · loja de demonstração</span>
+      <span>Pix · Boleto · Cartão em até 6x</span>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- Menu do celular -->
+  <nav class="sheet menu" id="menu" aria-label="Menu" hidden>
+    <div class="menu-head">
+      <span class="wordmark-sm">VARAL</span>
+      <button class="close static" type="button" data-close aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="menu-main">
+      <li><button type="button" data-menu-g="F"><span>Mulher</span><small>Vestidos, saias, linho e seda</small></button></li>
+      <li><button type="button" data-menu-g="M"><span>Homem</span><small>Camisas, alfaiataria e denim</small></button></li>
+      <li><button type="button" data-menu-g="U"><span>Unissex</span><small>Malhas e casacos para todos</small></button></li>
+      <li><button type="button" data-menu-g="todos" data-sort="novidades"><span>Novidades</span><small>Os lotes que acabaram de chegar</small></button></li>
+      <li><button type="button" id="menuFavs"><span>Favoritos</span><small id="menuFavCount">Nenhuma peça guardada</small></button></li>
+    </ul>
+    <div class="menu-foot">
+      <p class="kicker">Atendimento</p>
+      <p>Seg. a sex., das 9h às 18h<br>(31) 3333-0410<br>atendimento@varalatelier.com.br</p>
+    </div>
+  </nav>
+
+  <!-- Detalhe da peça -->
+  <section class="sheet product-sheet" id="productSheet" role="dialog" aria-modal="true" aria-labelledby="pdName" hidden>
+    <button class="close" type="button" data-close aria-label="Fechar">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="pd-grid">
+      <div class="pd-art" id="pdArt"></div>
+      <div class="pd-info">
+        <p class="kicker" id="pdKicker"></p>
+        <h2 id="pdName"></h2>
+        <div class="pd-price" id="pdPrice"></div>
+        <p class="pd-desc" id="pdDesc"></p>
+        <div class="pd-block">
+          <div class="pd-label">Cor <span id="pdColorName"></span></div>
+          <div class="swatch-row" id="pdColors"></div>
+        </div>
+        <div class="pd-block">
+          <div class="pd-label">Tamanho <button class="text-link" type="button" id="sizeGuideBtn">Guia de medidas</button></div>
+          <div class="size-row" id="pdSizes"></div>
+          <p class="pd-hint" id="pdHint" role="alert"></p>
+          <p class="pd-guide" id="pdGuide" hidden></p>
+        </div>
+        <div class="pd-actions">
+          <button class="btn btn-solid btn-wide" type="button" id="pdAdd">Adicionar à sacola</button>
+          <button class="btn btn-line btn-icon" type="button" id="pdFav" aria-label="Favoritar">
+            <svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 6.8a4.1 4.1 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+          </button>
+        </div>
+        <dl class="pd-facts">
+          <div><dt>Composição</dt><dd id="pdMaterial"></dd></div>
+          <div><dt>Origem</dt><dd id="pdOrigin"></dd></div>
+          <div><dt>Cuidados</dt><dd id="pdCare"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sacola e checkout -->
+  <aside class="sheet bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+    <header class="bag-head">
+      <h2 id="bagTitle">Sacola</h2>
+      <button class="close static" type="button" data-close aria-label="Fechar sacola">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="bag-steps" id="bagSteps" aria-hidden="true">
+      <span data-step="cart">Sacola</span><span data-step="checkout">Entrega e pagamento</span><span data-step="done">Confirmação</span>
+    </div>
+    <div class="bag-body" id="bagBody"></div>
+    <footer class="bag-foot" id="bagFoot"></footer>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/garments.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
