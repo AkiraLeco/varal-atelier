@@ -1,5 +1,6 @@
 node_modules/
 data/orders.json
 data/newsletter.json
+data/subscribers.json
 .env
 .claude/

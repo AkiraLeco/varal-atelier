@@ -18,7 +18,7 @@ const FREE_SHIPPING_FROM = 900;
 const PIX_DISCOUNT = 0.05;
 const MAX_INSTALLMENTS = 6;
 const COUPONS = {
-  BEMVINDA10: { label: '10% na primeira compra', apply: (sub) => sub * 0.10 },
+  BEMVINDA10: { label: '10% na primeira compra', firstOrderOnly: true, apply: (sub) => sub * 0.10 },
   ATELIER150: { label: 'R$ 150 em compras acima de R$ 1.500', min: 1500, apply: () => 150 }
 };
 
@@ -62,7 +62,8 @@ function readBody(req, limit = 100_000) {
     });
     req.on('end', () => {
       try {
-        resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {});
+        const data = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
+        resolve(data && typeof data === 'object' ? data : {});
       } catch {
         reject(Object.assign(new Error('JSON inválido.'), { status: 400 }));
       }
@@ -152,7 +153,10 @@ function shippingFor(cep, subtotal) {
 function quote(items, couponCode, cep) {
   const errors = [];
   const lines = [];
-  for (const it of Array.isArray(items) ? items : []) {
+  const list = Array.isArray(items) ? items : [];
+  if (list.length > 50) errors.push('A sacola aceita até 50 itens diferentes.');
+  for (const it of list.slice(0, 50)) {
+    if (!it || typeof it !== 'object') { errors.push('Item inválido.'); continue; }
     const p = PRODUCTS.find((x) => x.id === it.id);
     const qty = Math.floor(Number(it.qty));
     if (!p) { errors.push(`Produto ${it.id} não existe.`); continue; }
@@ -167,7 +171,7 @@ function quote(items, couponCode, cep) {
   let coupon = null;
   const code = String(couponCode || '').trim().toUpperCase();
   if (code) {
-    const c = COUPONS[code];
+    const c = Object.hasOwn(COUPONS, code) ? COUPONS[code] : null;
     if (!c) errors.push('Cupom inválido ou expirado.');
     else if (c.min && subtotal < c.min) errors.push(`O cupom ${code} vale para compras acima de R$ ${c.min.toLocaleString('pt-BR')}.`);
     else { discount = round2(Math.min(subtotal, c.apply(subtotal))); coupon = { code, label: c.label }; }
@@ -227,6 +231,11 @@ async function handleApi(req, res, url) {
     const q = quote(body.items, body.coupon, customer.cep);
     errors.push(...q.errors);
     if (!q.lines.length) errors.push('A sacola está vazia.');
+    if (q.coupon && COUPONS[q.coupon.code].firstOrderOnly) {
+      const email = String(customer.email || '').trim().toLowerCase();
+      const orders = await readJsonFile(ORDERS_FILE, []);
+      if (orders.some((o) => o.customer.email.toLowerCase() === email)) errors.push(`O cupom ${q.coupon.code} vale só na primeira compra.`);
+    }
     if (errors.length) return sendJson(res, 422, { errors });
 
     const total = customer.payment === 'pix' ? q.pixTotal : q.total;
@@ -252,8 +261,8 @@ async function handleApi(req, res, url) {
   }
 
   if (req.method === 'POST' && pathname === '/api/newsletter') {
-    const { email } = await readBody(req);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || ''))) return sendJson(res, 422, { error: 'Informe um e-mail válido.' });
+    const email = String((await readBody(req)).email || '').trim().toLowerCase();
+    if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return sendJson(res, 422, { error: 'Informe um e-mail válido.' });
     const list = await readJsonFile(SUBSCRIBERS_FILE, []);
     if (!list.some((s) => s.email === email)) await appendToJsonFile(SUBSCRIBERS_FILE, { email, at: new Date().toISOString() });
     return sendJson(res, 201, { ok: true });
@@ -265,7 +274,12 @@ async function handleApi(req, res, url) {
 // ---------- arquivos estáticos ----------
 
 function serveStatic(req, res, url) {
-  let rel = decodeURIComponent(url.pathname);
+  let rel;
+  try {
+    rel = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400); return res.end('Endereço inválido');
+  }
   if (rel === '/' || !path.extname(rel)) rel = '/index.html'; // rotas do front caem no index
   const file = path.normalize(path.join(PUBLIC_DIR, rel));
   if (!file.startsWith(PUBLIC_DIR + path.sep)) {
@@ -286,9 +300,45 @@ function serveStatic(req, res, url) {
   });
 }
 
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+};
+
+// Limite por visitante a cada 15 minutos, contra pedidos falsos em massa.
+const WINDOW_MS = 15 * 60 * 1000;
+const LIMITS = { '/api/orders': 10, '/api/newsletter': 10, '/api/quote': 300 };
+const hits = new Map();
+setInterval(() => {
+  for (const [key, h] of hits) if (h.until < Date.now()) hits.delete(key);
+}, WINDOW_MS).unref();
+
+function tooManyRequests(req, pathname) {
+  const max = LIMITS[pathname];
+  if (!max) return false;
+  // Atrás da hospedagem, o último endereço da lista é o que o proxy dela acrescentou.
+  const forwarded = process.env.NODE_ENV === 'production' && String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
+  const key = `${pathname} ${forwarded || req.socket.remoteAddress}`;
+  let h = hits.get(key);
+  if (!h || h.until < Date.now()) hits.set(key, (h = { n: 0, until: Date.now() + WINDOW_MS }));
+  return ++h.n > max;
+}
+
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
+  let url;
   try {
+    // Endereço fixo: um cabeçalho Host malformado derrubava o servidor.
+    url = new URL(req.url, 'http://localhost');
+  } catch {
+    res.writeHead(400); return res.end('Endereço inválido');
+  }
+  try {
+    if (req.method === 'POST' && tooManyRequests(req, url.pathname)) {
+      return sendJson(res, 429, { error: 'Muitas tentativas. Aguarde alguns minutos.', errors: ['Muitas tentativas. Aguarde alguns minutos.'] });
+    }
     if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
     serveStatic(req, res, url);
