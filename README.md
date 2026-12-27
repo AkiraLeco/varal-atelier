@@ -1,5 +1,7 @@
 # Varal
 
+**No ar:** https://varal-nine.vercel.app
+
 Catálogo de roupas com pedido pelo WhatsApp. **Loja fictícia**, feita como demonstração, com fotos criadas por IA.
 
 A pessoa escolhe a peça e o tamanho, monta a sacola e recebe o pedido escrito, pronto para mandar à loja. Não há pagamento, login nem banco de dados.
