@@ -150,9 +150,9 @@ legend { padding: 0; margin-bottom: .3rem; font-size: .9375rem; color: var(--apa
   .como ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
   .como li { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .como li::before { margin-bottom: .9rem; font-size: 2.6rem; }
-  .historia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
-  .historia-foto { align-self: stretch; }
-  .historia-foto img { height: 100%; max-height: 40rem; object-fit: cover; }
+  .historia-texto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; padding-block: 3rem 4rem; }
+  .historia-texto p { margin-top: .4rem; }
+  .historia-texto .nota { grid-column: 2 / -1; }
   .rodape-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .menu, .sacola { left: auto; right: 0; width: min(30rem, 100%); transform: translateX(48px); }
@@ -177,7 +177,6 @@ legend { padding: 0; margin-bottom: .3rem; font-size: .9375rem; color: var(--apa
   .campo-busca { grid-row: auto; min-width: 0; }
   .peca-texto { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding: .9rem 1rem 2.25rem; }
   .como { padding-block: 5rem; }
-  .historia-texto { padding-inline: clamp(2rem, 6vw, 7rem); }
 }
 @media (min-width: 1800px) { html { font-size: 118.75%; } }
 @media (min-width: 2400px) { html { font-size: 143.75%; } }
