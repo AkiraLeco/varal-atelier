@@ -7,27 +7,22 @@
   <meta name="description" content="Roupas femininas, masculinas e unissex em fibras nobres, feitas à mão em pequenos lotes no Brasil.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235C1F2B'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' text-anchor='middle' fill='%23F4F1EC'%3EV%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/varal.css">
+  <link rel="stylesheet" href="/css/vitrine.css">
 </head>
 <body>
   <p class="aviso">Demonstração: loja fictícia, fotos feitas com IA. Não recebe pedidos.</p>
 
 
   <main>
-    <section class="quintal">
-      <div class="quintal-topo faixa">
-        <a class="letreiro" href="/">Varal</a>
-        <button type="button" id="sacolaAbertura">Sacola</button>
+    <section class="abertura">
+      <div class="abertura-topo">
+        <button class="abertura-link" type="button" id="menuAbertura">Menu</button>
+        <a class="logotipo" href="/">Varal</a>
+        <button class="abertura-link" type="button" id="sacolaAbertura">Sacola</button>
       </div>
-      <div class="quintal-cabeca faixa">
-        <h1>Roupa boa com preço de bairro</h1>
-        <div class="quintal-lado">
-          <p class="frase">Toque em uma peça para ver cores e tamanhos. O pedido vai pronto pelo WhatsApp.</p>
-          <a class="acao so-computador" href="#loja">Ver todas as peças</a>
-        </div>
-      </div>
-      <div class="varal" id="varal" aria-label="Peças em destaque" role="region" tabindex="-1"></div>
-      <div class="faixa so-celular"><a class="acao" href="#loja">Ver todas as peças</a></div>
+      <h1>Escolha a peça e peça pelo WhatsApp</h1>
+      <div class="paineis" id="paineis" role="group" aria-label="Peças em destaque"></div>
+      <div class="abertura-acao"><a href="#loja">Ver a coleção</a></div>
     </section>
 
   <header class="masthead">
@@ -235,7 +230,7 @@
 
   <script src="/js/garments.js"></script>
 
-  <script src="/js/varal.js"></script>
+  <script src="/js/vitrine.js"></script>
   <script src="/js/app.js"></script>
 </body>
 </html>

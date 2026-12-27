@@ -42,8 +42,9 @@
     catalog = new Map(products.map((p) => [p.id, p]));
     bag = bag.filter((i) => catalog.has(i.id));
     paintHero();
-    const DESTAQUES = ['vestido-aurora', 'jaqueta-serra', 'saia-ouro-preto', 'polo-tricot', 'macacao-trancoso', 'moletom-mantiqueira', 'cardiga-neblina', 'regata-canelada-m'];
-    Varal.pendurar($('#varal'), DESTAQUES.map((id) => catalog.get(id)).filter((p) => p && p.image).map((p) => ({ id: p.id, nome: esc(p.name), preco: 'R$ ' + p.price, foto: p.image })), openProduct);
+    // [peça, cor do painel, cor do texto]
+    const PAINEIS = [['vestido-aurora', '#ffb094', '#141414'], ['saia-ouro-preto', '#ededee', '#141414'], ['jaqueta-serra', '#ff8f6b', '#141414'], ['calca-alfaiataria', '#fbe0d5', '#141414'], ['sobretudo-garoa', '#141414', '#ffffff']];
+    Vitrine.montar($('#paineis'), PAINEIS.filter(([id]) => catalog.has(id)).map(([id, fundo, tinta]) => { const p = catalog.get(id); return { id, fundo, tinta, nome: esc(p.name), preco: 'R$ ' + p.price, foto: `/img/recortes/${id}.webp` }; }), openProduct);
   }
 
   async function paintHero() {
@@ -412,6 +413,7 @@
     else bag.splice(+t.dataset.rm, 1);
     saveBag(); renderBag();
   });
+  $('#menuAbertura').addEventListener('click', () => $('#menuToggle').click());
   $('#sacolaAbertura').addEventListener('click', () => $('#bagToggle').click());
   $('#bagToggle').addEventListener('click', () => { step = 'cart'; renderBag(); openLayer($('#bag')); });
 
