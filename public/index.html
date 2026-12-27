@@ -3,234 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Varal Atelier</title>
-  <meta name="description" content="Roupas femininas, masculinas e unissex em fibras nobres, feitas à mão em pequenos lotes no Brasil.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235C1F2B'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' text-anchor='middle' fill='%23F4F1EC'%3EV%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/vitrine.css">
+  <title>Varal: roupas com pedido pelo WhatsApp</title>
+  <meta name="description" content="Escolha a peça e o tamanho, monte a sacola e mande o pedido pronto pelo WhatsApp.">
+  <!-- Demonstração não aparece no Google. Tire esta linha na loja de verdade. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/vitrine.css">
+  <link rel="stylesheet" href="css/loja.css">
 </head>
 <body>
+  <a class="pular" href="#colecao">Ir para a coleção</a>
   <p class="aviso">Demonstração: loja fictícia, fotos feitas com IA. Não recebe pedidos.</p>
+  <header class="abertura-topo">
+    <button class="abertura-link" type="button" id="abrirMenu">Menu</button>
+    <a class="logotipo" href="#topo" aria-label="Varal, início">Varal</a>
+    <button class="abertura-link" type="button" id="abrirSacola">Sacola <span class="conta" id="sacolaQtd"></span></button>
+  </header>
 
-
-  <main>
+  <main id="topo">
     <section class="abertura">
-      <div class="abertura-topo">
-        <button class="abertura-link" type="button" id="menuAbertura">Menu</button>
-        <a class="logotipo" href="/">Varal</a>
-        <button class="abertura-link" type="button" id="sacolaAbertura">Sacola</button>
-      </div>
       <h1>Escolha a peça e peça pelo WhatsApp</h1>
       <div class="paineis" id="paineis" role="group" aria-label="Peças em destaque"></div>
-      <div class="abertura-acao"><a href="#loja">Ver a coleção</a></div>
+      <div class="abertura-acao"><a href="#colecao">Ver a coleção</a></div>
     </section>
 
-  <header class="masthead">
-      <div class="wrap mast-row">
-        <button class="tool menu-btn" type="button" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-          <svg viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h10"/></svg>
-        </button>
-        <nav class="mast-nav" aria-label="Departamentos">
-          <button type="button" data-g="F">Mulher</button>
-          <button type="button" data-g="M">Homem</button>
-          <button type="button" data-g="U">Unissex</button>
-          <button type="button" data-g="todos" data-sort="novidades">Novidades</button>
-        </nav>
-        <a class="wordmark" href="/" aria-label="Varal Atelier, página inicial">
-          <span>VARAL</span><small>Atelier · Belo Horizonte</small>
-        </a>
-        <div class="mast-tools">
-          <button class="tool" type="button" id="searchToggle" aria-label="Buscar" aria-expanded="false">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-          </button>
-          <button class="tool" type="button" id="favToggle" aria-label="Favoritos">
-            <svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 6.8a4.1 4.1 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
-            <span class="count" id="favCount" hidden>0</span>
-          </button>
-          <button class="tool" type="button" id="bagToggle" aria-label="Sacola">
-            <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
-            <span class="count" id="bagCount" hidden>0</span>
-          </button>
+    <section class="colecao" id="colecao">
+      <div class="colecao-topo">
+        <h2>Coleção</h2>
+        <p id="quantas" role="status"></p>
+      </div>
+      <div class="filtros">
+        <div class="quem" id="quem" role="group" aria-label="Para quem">
+          <button type="button" data-g="todos">Tudo</button><button type="button" data-g="F">Mulher</button><button type="button" data-g="M">Homem</button><button type="button" data-g="U">Unissex</button>
         </div>
+        <label class="campo"><span>Tipo de peça</span><select id="tipo"><option value="todos">Todos</option></select></label>
+        <label class="campo"><span>Ordenar por</span><select id="ordem"><option value="destaque">Destaques</option><option value="novas">Novidades</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label>
+        <label class="campo campo-busca"><span>Buscar</span><input id="busca" type="search" placeholder="Nome, cor ou tecido" autocomplete="off" maxlength="60"></label>
       </div>
-      <div class="searchbar" id="searchbar" hidden>
-        <div class="wrap">
-          <input id="searchInput" type="search" placeholder="Buscar por peça, tecido ou cor" aria-label="Buscar por peça, tecido ou cor" autocomplete="off">
-        </div>
-      </div>
-    </header>
-  
-    <section class="manifesto">
-      <div class="wrap manifesto-grid">
-        <div><span class="num">40</span><p>peças por lote, no máximo, numeradas na etiqueta</p></div>
-        <div><span class="num">100%</span><p>fibras naturais ou de origem rastreada</p></div>
-        <div><span class="num">30</span><p>dias para trocar, com coleta grátis na sua casa</p></div>
-        <div><span class="num">6x</span><p>sem juros no cartão, ou 5% de desconto no Pix</p></div>
-      </div>
+      <ul class="grade" id="grade"></ul>
+      <div class="nada" id="nada" hidden><p>Nenhuma peça com esses filtros.</p><button class="botao" type="button" id="verTudo">Ver todas as peças</button></div>
     </section>
 
-    <section class="edits">
-      <div class="wrap edits-grid">
-        <button class="edit" type="button" data-jump="F">
-          <span class="edit-art" id="editF"></span>
-          <span class="edit-text"><span class="kicker">Para ela</span><span class="edit-title">Mulher</span><span class="edit-link">Ver a coleção</span></span>
-        </button>
-        <button class="edit" type="button" data-jump="M">
-          <span class="edit-art" id="editM"></span>
-          <span class="edit-text"><span class="kicker">Para ele</span><span class="edit-title">Homem</span><span class="edit-link">Ver a coleção</span></span>
-        </button>
-        <button class="edit" type="button" data-jump="U">
-          <span class="edit-art" id="editU"></span>
-          <span class="edit-text"><span class="kicker">Para todos</span><span class="edit-title">Unissex</span><span class="edit-link">Ver a coleção</span></span>
-        </button>
-      </div>
+    <section class="como" id="como">
+      <h2>Como pedir</h2>
+      <ol>
+        <li><h3>Monte a sacola</h3><p>Escolha as peças e os tamanhos. A tabela de medidas fica dentro de cada peça.</p></li>
+        <li><h3>Mande a mensagem</h3><p>O pedido sai escrito, com peças, tamanhos e total. É só enviar no WhatsApp.</p></li>
+        <li><h3>Combine com a loja</h3><p>A loja confirma o estoque e acerta com você o pagamento, a retirada ou o frete.</p></li>
+      </ol>
     </section>
 
-    <section class="shop" id="loja">
-      <div class="wrap">
-        <div class="shop-head">
-          <div>
-            <p class="kicker" id="shopKicker">A coleção</p>
-            <h2 id="shopTitle">Todas as peças</h2>
-          </div>
-          <div class="shop-controls">
-            <span class="result-count" id="resultCount"></span>
-            <label class="select">
-              <span>Ordenar</span>
-              <select id="sortSelect">
-                <option value="relevancia">Mais desejados</option>
-                <option value="novidades">Novidades</option>
-                <option value="menor-preco">Menor preço</option>
-                <option value="maior-preco">Maior preço</option>
-              </select>
-            </label>
-          </div>
-        </div>
-        <div class="tabs" id="genderTabs" role="group" aria-label="Departamento">
-          <button type="button" data-g="todos">Tudo</button>
-          <button type="button" data-g="F">Mulher</button>
-          <button type="button" data-g="M">Homem</button>
-          <button type="button" data-g="U">Unissex</button>
-        </div>
-        <div class="cats" id="cats" role="group" aria-label="Categoria"></div>
-        <div class="products" id="products" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="atelier">
-      <div class="wrap atelier-grid">
-        <div class="atelier-art" id="atelierArt" aria-hidden="true"></div>
-        <div class="atelier-copy">
-          <p class="kicker">O ateliê</p>
-          <h2>Feito devagar, <em>para durar.</em></h2>
-          <p>Nosso ateliê fica no bairro Santa Tereza, em Belo Horizonte. Cada peça passa pelas mãos de uma única costureira, do corte ao arremate, e leva na etiqueta o nome de quem a fez e o número do lote.</p>
-          <p>Trabalhamos com tecelagens que conhecemos pelo nome: linho da Bélgica, seda de Bastos (SP) e algodão orgânico do sertão da Paraíba.</p>
-        </div>
+    <section class="historia" id="historia">
+      <div class="historia-foto"><img src="img/site/atelie.jpg" width="502" height="528" alt="Mesa de costura com máquina, tesoura, fita métrica e tecidos dobrados" loading="lazy"></div>
+      <div class="historia-texto">
+        <h2>Quem faz</h2>
+        <p>O Varal começou com uma máquina de costura e encomendas de vizinhos. Hoje são poucas peças por vez, feitas para combinar entre si.</p>
+        <p>Ficou em dúvida entre dois tamanhos? Leve os dois para provar em casa e devolva o que não servir.</p>
+        <p class="nota">Texto de exemplo. Aqui entram a história e as regras de troca da loja de verdade.</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap foot-grid">
-      <div class="foot-brand">
-        <span class="wordmark-sm">VARAL</span>
-        <p>Receba os lançamentos antes de todo mundo. Uma carta por mês, sem excesso.</p>
-        <form class="newsletter" id="newsletter" novalidate>
-          <input id="newsEmail" type="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required>
-          <button class="btn btn-solid" type="submit">Assinar</button>
-        </form>
-        <p class="form-msg" id="newsMsg" role="status"></p>
-      </div>
-      <div><h3>Comprar</h3><ul><li>Mulher</li><li>Homem</li><li>Unissex</li><li>Cartão-presente</li></ul></div>
-      <div><h3>Atendimento</h3><ul><li>Guia de medidas</li><li>Trocas e devoluções</li><li>Cuidados com as peças</li><li>Prazos de entrega</li></ul></div>
-      <div><h3>Ateliê</h3><ul><li>Rua Mármore, 410 · Santa Tereza</li><li>Belo Horizonte · MG</li><li>(31) 3333-0410</li><li>atendimento@varalatelier.com.br</li></ul></div>
+  <footer class="rodape">
+    <p class="rodape-nome" aria-hidden="true">Varal</p>
+    <div class="rodape-colunas">
+      <div><h2>Loja</h2><p>Terça a sexta, das 10h às 18h<br>Sábado, das 10h às 14h</p><p>Endereço, mapa e Instagram da loja entram aqui.</p></div>
+      <nav aria-label="Rodapé"><a href="#colecao">Coleção</a><a href="#como">Como pedir</a><a href="#historia">Quem faz</a></nav>
     </div>
-    <div class="wrap foot-legal">
-      <span>© 2026 Varal Atelier · loja de demonstração</span>
-      <span>Pix · Boleto · Cartão em até 6x</span>
-    </div>
+    <p class="rodape-aviso">Loja de demonstração criada por Leandro Akira. Nomes, preços e horários são fictícios.</p>
   </footer>
 
-  <div class="scrim" id="scrim" hidden></div>
+  <dialog class="menu" id="menu" aria-labelledby="menuTitulo">
+    <div class="janela-topo"><h2 id="menuTitulo">Menu</h2><button class="fechar" type="button" data-fechar>Fechar</button></div>
+    <nav aria-label="Principal">
+      <a href="#colecao" data-g="F">Mulher</a><a href="#colecao" data-g="M">Homem</a><a href="#colecao" data-g="U">Unissex</a><a href="#colecao" data-g="todos">Todas as peças</a>
+      <a class="menor" href="#como">Como pedir</a><a class="menor" href="#historia">Quem faz</a>
+    </nav>
+  </dialog>
 
-  <!-- Menu do celular -->
-  <nav class="sheet menu" id="menu" aria-label="Menu" hidden>
-    <div class="menu-head">
-      <span class="wordmark-sm">VARAL</span>
-      <button class="close static" type="button" data-close aria-label="Fechar menu">
-        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <ul class="menu-main">
-      <li><button type="button" data-menu-g="F"><span>Mulher</span><small>Vestidos, saias, linho e seda</small></button></li>
-      <li><button type="button" data-menu-g="M"><span>Homem</span><small>Camisas, alfaiataria e denim</small></button></li>
-      <li><button type="button" data-menu-g="U"><span>Unissex</span><small>Malhas e casacos para todos</small></button></li>
-      <li><button type="button" data-menu-g="todos" data-sort="novidades"><span>Novidades</span><small>Os lotes que acabaram de chegar</small></button></li>
-      <li><button type="button" id="menuFavs"><span>Favoritos</span><small id="menuFavCount">Nenhuma peça guardada</small></button></li>
-    </ul>
-    <div class="menu-foot">
-      <p class="kicker">Atendimento</p>
-      <p>Seg. a sex., das 9h às 18h<br>(31) 3333-0410<br>atendimento@varalatelier.com.br</p>
-    </div>
-  </nav>
-
-  <!-- Detalhe da peça -->
-  <section class="sheet product-sheet" id="productSheet" role="dialog" aria-modal="true" aria-labelledby="pdName" hidden>
-    <button class="close" type="button" data-close aria-label="Fechar">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-    <div class="pd-grid">
-      <div class="pd-art" id="pdArt"></div>
-      <div class="pd-info">
-        <p class="kicker" id="pdKicker"></p>
-        <h2 id="pdName"></h2>
-        <div class="pd-price" id="pdPrice"></div>
-        <p class="pd-desc" id="pdDesc"></p>
-        <div class="pd-block">
-          <div class="pd-label">Cor <span id="pdColorName"></span></div>
-          <div class="swatch-row" id="pdColors"></div>
-        </div>
-        <div class="pd-block">
-          <div class="pd-label">Tamanho <button class="text-link" type="button" id="sizeGuideBtn">Guia de medidas</button></div>
-          <div class="size-row" id="pdSizes"></div>
-          <p class="pd-hint" id="pdHint" role="alert"></p>
-          <p class="pd-guide" id="pdGuide" hidden></p>
-        </div>
-        <div class="pd-actions">
-          <button class="btn btn-solid btn-wide" type="button" id="pdAdd">Adicionar à sacola</button>
-          <button class="btn btn-line btn-icon" type="button" id="pdFav" aria-label="Favoritar">
-            <svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 6.8a4.1 4.1 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
-          </button>
-        </div>
-        <dl class="pd-facts">
-          <div><dt>Composição</dt><dd id="pdMaterial"></dd></div>
-          <div><dt>Origem</dt><dd id="pdOrigin"></dd></div>
-          <div><dt>Cuidados</dt><dd id="pdCare"></dd></div>
-        </dl>
+  <dialog class="detalhe" id="peca" aria-labelledby="pecaNome">
+    <div class="detalhe-foto" id="pecaFoto"></div>
+    <div class="detalhe-texto">
+      <button class="fechar" type="button" data-fechar>Fechar</button>
+      <h2 id="pecaNome"></h2>
+      <p class="detalhe-preco" id="pecaPreco"></p>
+      <p id="pecaDescricao"></p>
+      <h3 id="tamanhoTitulo">Tamanho</h3>
+      <div class="tamanhos" id="tamanhos" role="group" aria-labelledby="tamanhoTitulo"></div>
+      <p class="esgotados" id="esgotados"></p>
+      <p class="erro" id="erroTamanho" role="alert"></p>
+      <div class="detalhe-acao">
+        <button class="botao" type="button" id="adicionar">Adicionar à sacola</button>
+        <div id="adicionada" hidden><p id="adicionadaTexto" role="status"></p><button class="botao" type="button" id="irSacola">Ver sacola</button><button class="botao claro" type="button" data-fechar>Continuar vendo</button></div>
       </div>
+      <details id="medidas"><summary>Tabela de medidas</summary><div id="medidasTabela"></div></details>
+      <dl><div><dt>Cor</dt><dd id="pecaCor"></dd></div><div><dt>Tecido</dt><dd id="pecaTecido"></dd></div><div><dt>Cuidados</dt><dd id="pecaCuidados"></dd></div></dl>
     </div>
-  </section>
+  </dialog>
 
-  <!-- Sacola e checkout -->
-  <aside class="sheet bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
-    <header class="bag-head">
-      <h2 id="bagTitle">Sacola</h2>
-      <button class="close static" type="button" data-close aria-label="Fechar sacola">
-        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </header>
-    <div class="bag-steps" id="bagSteps" aria-hidden="true">
-      <span data-step="cart">Sacola</span><span data-step="checkout">Entrega e pagamento</span><span data-step="done">Confirmação</span>
+  <dialog class="sacola" id="sacola" aria-labelledby="sacolaTitulo">
+    <div class="janela-topo"><h2 id="sacolaTitulo" tabindex="-1">Sacola</h2><button class="fechar" type="button" data-fechar>Fechar</button></div>
+    <div class="vazia" id="sacolaVazia"><p>Sua sacola está vazia.</p><button class="botao" type="button" data-fechar>Escolher peças</button></div>
+    <div id="sacolaCheia">
+      <ul class="itens" id="itens"></ul>
+      <form id="pedido" autocomplete="on">
+        <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="given-name" maxlength="60"></label>
+        <fieldset><legend>Como quer receber</legend>
+          <label class="opcao"><input type="radio" name="recebe" value="retirada" checked><span>Retirar na loja</span></label>
+          <label class="opcao"><input type="radio" name="recebe" value="entrega"><span>Entrega</span></label>
+        </fieldset>
+        <label class="campo" id="campoBairro" hidden><span>Bairro da entrega</span><input name="bairro" maxlength="60"></label>
+        <label class="campo"><span>Observação, se precisar</span><textarea name="obs" rows="2" maxlength="200"></textarea></label>
+        <p class="total"><span>Total das peças</span><strong id="total"></strong></p>
+        <button class="botao" type="submit" id="enviar">Pedir pelo WhatsApp</button>
+        <div class="previa" id="previa" role="status" hidden><p>Na loja de verdade, esta mensagem abriria no WhatsApp. Aqui nada é enviado.</p><pre id="previaTexto"></pre></div>
+      </form>
     </div>
-    <div class="bag-body" id="bagBody"></div>
-    <footer class="bag-foot" id="bagFoot"></footer>
-  </aside>
+  </dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="/js/garments.js"></script>
-
-  <script src="/js/vitrine.js"></script>
-  <script src="/js/app.js"></script>
+  <script src="js/pecas.js"></script>
+  <script src="js/pedido.js"></script>
+  <script src="js/vitrine.js"></script>
+  <script src="js/loja.js"></script>
 </body>
 </html>
