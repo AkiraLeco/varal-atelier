@@ -6,70 +6,65 @@
   <title>Varal Atelier</title>
   <meta name="description" content="Roupas femininas, masculinas e unissex em fibras nobres, feitas à mão em pequenos lotes no Brasil.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235C1F2B'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' text-anchor='middle' fill='%23F4F1EC'%3EV%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/varal.css">
 </head>
 <body>
-  <div class="announce" role="note">
-    <div class="wrap">Frete grátis acima de R$ 900 &nbsp;·&nbsp; Até 6x sem juros &nbsp;·&nbsp; 5% off no Pix</div>
-  </div>
+  <p class="aviso">Demonstração: loja fictícia, fotos feitas com IA. Não recebe pedidos.</p>
 
-  <header class="masthead">
-    <div class="wrap mast-row">
-      <button class="tool menu-btn" type="button" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-        <svg viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h10"/></svg>
-      </button>
-      <nav class="mast-nav" aria-label="Departamentos">
-        <button type="button" data-g="F">Mulher</button>
-        <button type="button" data-g="M">Homem</button>
-        <button type="button" data-g="U">Unissex</button>
-        <button type="button" data-g="todos" data-sort="novidades">Novidades</button>
-      </nav>
-      <a class="wordmark" href="/" aria-label="Varal Atelier, página inicial">
-        <span>VARAL</span><small>Atelier · Belo Horizonte</small>
-      </a>
-      <div class="mast-tools">
-        <button class="tool" type="button" id="searchToggle" aria-label="Buscar" aria-expanded="false">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-        </button>
-        <button class="tool" type="button" id="favToggle" aria-label="Favoritos">
-          <svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 6.8a4.1 4.1 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
-          <span class="count" id="favCount" hidden>0</span>
-        </button>
-        <button class="tool" type="button" id="bagToggle" aria-label="Sacola">
-          <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
-          <span class="count" id="bagCount" hidden>0</span>
-        </button>
-      </div>
-    </div>
-    <div class="searchbar" id="searchbar" hidden>
-      <div class="wrap">
-        <input id="searchInput" type="search" placeholder="Buscar por peça, tecido ou cor" aria-label="Buscar por peça, tecido ou cor" autocomplete="off">
-      </div>
-    </div>
-  </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Coleção Primavera · Verão 2026</p>
-          <h1>O luxo <em>do que</em> dura.</h1>
-          <p class="lede">Linho europeu, seda pura e algodão Pima, cortados e costurados à mão em lotes de no máximo quarenta peças. Para ela, para ele e para quem divide o armário.</p>
-          <div class="hero-cta">
-            <button class="btn btn-solid" type="button" data-jump="F">Coleção feminina</button>
-            <button class="btn btn-line" type="button" data-jump="M">Coleção masculina</button>
-          </div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <figure class="plate plate-a" id="heroA"><figcaption>Vestido Aurora · Linho</figcaption></figure>
-          <figure class="plate plate-b" id="heroB"><figcaption>Camisa Tiradentes · Linho</figcaption></figure>
+    <section class="quintal">
+      <div class="quintal-topo faixa">
+        <a class="letreiro" href="/">Varal</a>
+        <button type="button" id="sacolaAbertura">Sacola</button>
+      </div>
+      <div class="quintal-cabeca faixa">
+        <h1>Roupa boa com preço de bairro</h1>
+        <div class="quintal-lado">
+          <p class="frase">Toque em uma peça para ver cores e tamanhos. O pedido vai pronto pelo WhatsApp.</p>
+          <a class="acao so-computador" href="#loja">Ver todas as peças</a>
         </div>
       </div>
+      <div class="varal" id="varal" aria-label="Peças em destaque" role="region" tabindex="-1"></div>
+      <div class="faixa so-celular"><a class="acao" href="#loja">Ver todas as peças</a></div>
     </section>
 
+  <header class="masthead">
+      <div class="wrap mast-row">
+        <button class="tool menu-btn" type="button" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h10"/></svg>
+        </button>
+        <nav class="mast-nav" aria-label="Departamentos">
+          <button type="button" data-g="F">Mulher</button>
+          <button type="button" data-g="M">Homem</button>
+          <button type="button" data-g="U">Unissex</button>
+          <button type="button" data-g="todos" data-sort="novidades">Novidades</button>
+        </nav>
+        <a class="wordmark" href="/" aria-label="Varal Atelier, página inicial">
+          <span>VARAL</span><small>Atelier · Belo Horizonte</small>
+        </a>
+        <div class="mast-tools">
+          <button class="tool" type="button" id="searchToggle" aria-label="Buscar" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          </button>
+          <button class="tool" type="button" id="favToggle" aria-label="Favoritos">
+            <svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 6.8a4.1 4.1 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+            <span class="count" id="favCount" hidden>0</span>
+          </button>
+          <button class="tool" type="button" id="bagToggle" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+            <span class="count" id="bagCount" hidden>0</span>
+          </button>
+        </div>
+      </div>
+      <div class="searchbar" id="searchbar" hidden>
+        <div class="wrap">
+          <input id="searchInput" type="search" placeholder="Buscar por peça, tecido ou cor" aria-label="Buscar por peça, tecido ou cor" autocomplete="off">
+        </div>
+      </div>
+    </header>
+  
     <section class="manifesto">
       <div class="wrap manifesto-grid">
         <div><span class="num">40</span><p>peças por lote, no máximo, numeradas na etiqueta</p></div>
@@ -239,6 +234,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/js/garments.js"></script>
+
+  <script src="/js/varal.js"></script>
   <script src="/js/app.js"></script>
 </body>
 </html>

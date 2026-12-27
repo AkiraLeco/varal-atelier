@@ -42,12 +42,15 @@
     catalog = new Map(products.map((p) => [p.id, p]));
     bag = bag.filter((i) => catalog.has(i.id));
     paintHero();
+    const DESTAQUES = ['vestido-aurora', 'jaqueta-serra', 'saia-ouro-preto', 'polo-tricot', 'macacao-trancoso', 'moletom-mantiqueira', 'cardiga-neblina', 'regata-canelada-m'];
+    Varal.pendurar($('#varal'), DESTAQUES.map((id) => catalog.get(id)).filter((p) => p && p.image).map((p) => ({ id: p.id, nome: esc(p.name), preco: 'R$ ' + p.price, foto: p.image })), openProduct);
   }
 
   async function paintHero() {
     const media = await api('/api/media').catch(() => ({}));
     const slot = (sel, key, fallback, bg) => {
       const el = $(sel);
+      if (!el) return;
       el.querySelectorAll('.photo, .garment').forEach((n) => n.remove());
       if (media[key]) el.insertAdjacentHTML('afterbegin', photo(media[key]));
       else { el.insertAdjacentHTML('afterbegin', fallback); if (bg) el.style.background = bg; }
@@ -409,6 +412,7 @@
     else bag.splice(+t.dataset.rm, 1);
     saveBag(); renderBag();
   });
+  $('#sacolaAbertura').addEventListener('click', () => $('#bagToggle').click());
   $('#bagToggle').addEventListener('click', () => { step = 'cart'; renderBag(); openLayer($('#bag')); });
 
   // ---------- newsletter ----------
