@@ -15,31 +15,48 @@
   <meta property="og:image" content="https://varal-nine.vercel.app/img/compartilhar.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="theme-color" content="#141414">
+  <meta name="theme-color" content="#0f0e0d">
   <link rel="icon" href="img/icone.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/vitrine.css">
   <link rel="stylesheet" href="css/loja.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/noite.css">
 </head>
 <body>
   <a class="pular" href="#colecao">Ir para a coleção</a>
   <p class="aviso">Demonstração: loja fictícia, fotos feitas com IA. Não recebe pedidos.</p>
-  <header class="abertura-topo">
-    <button class="abertura-link" type="button" id="abrirMenu">Menu</button>
-    <a class="logotipo" href="#topo" aria-label="Varal, início">Varal</a>
-    <button class="abertura-link" type="button" id="abrirSacola">Sacola <span class="conta" id="sacolaQtd"></span></button>
-  </header>
+  <div class="cima">
+    <div class="cima-dentro">
+      <a class="cima-marca" href="#topo">varal</a>
+      <nav class="cima-links" aria-label="Partes da página">
+        <a href="#destaques">Destaques</a><a href="#colecao">Coleção</a><a href="#como">Como pedir</a><a href="#historia">Quem faz</a>
+      </nav>
+      <button class="cima-acao" type="button" id="abrirSacola">Sacola <span class="conta" id="sacolaQtd"></span></button>
+      <button class="cima-abre" type="button" id="abrirMenu" aria-label="Menu"><span><i></i><i></i><i></i></span></button>
+    </div>
+  </div>
 
   <main id="topo">
-    <section class="abertura">
-      <h1>Escolha a peça e peça pelo WhatsApp</h1>
+    <section class="capa">
+      <img class="capa-foto" src="img/site/capa.webp" width="1086" height="1448" alt="" fetchpriority="high">
+      <div class="capa-texto">
+        <p class="rotulo">Roupas em linho e algodão</p>
+        <h1 class="capa-titulo">Escolha a peça, <span>peça pelo WhatsApp.</span></h1>
+        <p class="capa-frase">Poucas peças por vez, feitas para combinar entre si. Monte a sacola e mande o pedido pronto.</p>
+        <div class="capa-botoes"><a href="#colecao">Ver a coleção</a><a href="#como">Como pedir</a></div>
+        <ul class="capa-fatos"><li><strong>16 peças</strong><span>na coleção</span></li><li><strong>Do PP ao GG</strong><span>com tabela de medidas</span></li><li><strong>Sem cadastro</strong><span>o pedido vai no WhatsApp</span></li></ul>
+      </div>
+    </section>
+
+    <section class="abertura" id="destaques">
+      <div class="parte-topo surge"><p class="rotulo">Destaques</p><h2>Toque em uma cor para ver a peça</h2></div>
       <div class="paineis" id="paineis" role="group" aria-label="Peças em destaque"></div>
-      <div class="abertura-acao"><a href="#colecao">Ver a coleção</a></div>
     </section>
 
     <section class="colecao" id="colecao">
       <div class="colecao-topo">
-        <h2>Coleção</h2>
+        <div><p class="rotulo">Coleção</p><h2>Todas as peças</h2></div>
         <p id="quantas" role="status"></p>
       </div>
       <div class="filtros">
@@ -55,7 +72,8 @@
     </section>
 
     <section class="como" id="como">
-      <h2>Como pedir</h2>
+      <p class="rotulo">Como pedir</p>
+      <h2>Três passos, sem cadastro</h2>
       <ol>
         <li><h3>Monte a sacola</h3><p>Escolha as peças e os tamanhos. A tabela de medidas fica dentro de cada peça.</p></li>
         <li><h3>Mande a mensagem</h3><p>O pedido sai escrito, com peças, tamanhos e total. É só enviar no WhatsApp.</p></li>
@@ -66,7 +84,7 @@
     <section class="historia" id="historia">
       <picture class="historia-foto"><source media="(min-width: 700px)" srcset="img/site/atelie-largo.webp" width="2400" height="464"><img src="img/site/atelie-celular.webp" width="1200" height="684" alt="Mesa branca com tecidos dobrados, tesoura, fita métrica e máquina de costura" loading="lazy"></picture>
       <div class="historia-texto">
-        <h2>Quem faz</h2>
+        <div><p class="rotulo">Quem faz</p><h2>Uma máquina e muita encomenda</h2></div>
         <p>O Varal começou com uma máquina de costura e encomendas de vizinhos. Hoje são poucas peças por vez, feitas para combinar entre si.</p>
         <p>Ficou em dúvida entre dois tamanhos? Leve os dois para provar em casa e devolva o que não servir.</p>
         <p class="nota">Texto de exemplo. Aqui entram a história e as regras de troca da loja de verdade.</p>
