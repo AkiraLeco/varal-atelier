@@ -33,3 +33,5 @@ body { background: var(--e-fundo); }
 @media (max-width: 859px) { .painel .ficha { background: #0f0e0d; color: #f7f2ec; } .painel .ficha .placa { background: none; } .painel .ficha .ver { padding: .8rem .9rem !important; text-decoration: none !important; border-radius: 4px; } }
 @media (min-width: 860px) { .abertura { padding-top: 5rem; } .paineis { height: 38rem; } }
 @media (min-width: 960px) { .capa .capa-foto { width: 64%; } .capa::before { background: linear-gradient(0deg, var(--e-fundo), transparent 22%), linear-gradient(90deg, var(--e-fundo) 37%, color-mix(in srgb, var(--e-fundo) 60%, transparent) 55%, transparent 80%); } }
+
+.rodape-aviso a { display: inline-flex; align-items: center; min-height: 44px; color: var(--e-letra); text-underline-offset: 4px; }
