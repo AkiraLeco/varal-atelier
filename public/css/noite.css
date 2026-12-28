@@ -2,7 +2,7 @@
 :root {
   color-scheme: dark;
   --e-fundo: #0f0e0d; --e-fundo2: #181614; --e-letra: #f7f2ec; --e-apagado: #b5aba0; --e-linha: #35302b;
-  --e-destaque: #ecd9c3; --e-no-destaque: #1b140c; --e-titulo: var(--titulo); --e-peso: 400;
+  --e-destaque: #ecd9c3; --e-no-destaque: #1b140c; --e-titulo: var(--titulo); --e-peso: 400; --e-lado: var(--lado);
 }
 html { scroll-padding-top: 5.5rem; }
 body { background: var(--e-fundo); }
@@ -11,6 +11,7 @@ body { background: var(--e-fundo); }
 .capa .capa-foto { object-position: 50% 6%; filter: brightness(.86); }
 .rotulo + h2 { margin-top: .75rem; }
 .cima .cima-acao { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; border: 0; font: 750 .8125rem/1 var(--texto); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+@media (max-width: 959px) { .cima .cima-acao { margin-top: 0; } .cima-dentro { gap: 1rem; } }
 .cima .conta:not(:empty) { background: var(--e-no-destaque); color: var(--e-destaque); border-radius: 4px; }
 .abertura { min-height: 0 !important; padding: 3.5rem 0 0; background: var(--e-fundo2); color: var(--e-letra); }
 .parte-topo { padding: 0 var(--lado) 1.75rem; }
