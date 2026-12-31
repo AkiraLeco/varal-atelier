@@ -137,3 +137,11 @@
   Vitrine.montar($("#paineis"), PAINEIS.map((p) => ({ id: p.id, fundo: p.fundo, tinta: p.fundo === "#141414" ? "#ffffff" : "#141414", nome: esc(p.nome), preco: Pedido.reais(p.preco), foto: foto(p) })), abrirPeca);
   contador(); mostrarColecao();
 })();
+
+// Sobre a foto, o menu não tem fundo. Ao rolar, ganha fundo para continuar legível.
+(() => {
+  const topo = document.querySelector(".cima");
+  const ver = () => topo.toggleAttribute("data-rolou", window.scrollY > 40);
+  ver();
+  window.addEventListener("scroll", ver, { passive: true });
+})();

@@ -45,3 +45,24 @@ body { background: var(--e-fundo); }
 .como ol li { background: none; border-width: 1px 0 0; border-radius: 0; padding-inline: 0; }
 /* O resto do site usa o mesmo destaque da capa. */
 :root { --e-destaque: #ffe2b8; --e-no-destaque: #2a1005; }
+
+/* Menu sem faixa: nome e três linhas soltos sobre a foto. */
+.cima { margin-bottom: -69px; background: transparent; border-bottom-color: transparent; transition: background-color .2s ease-out; }
+.cima[data-solido="true"] { background: var(--e-fundo); border-bottom-color: var(--e-linha); }
+.cima-marca, .cima-abre, .cima-links a:not(.cima-acao) { text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+
+/* Foto ocupando a primeira tela, com o texto por cima. */
+.capa { display: flex; align-items: flex-end; min-height: 100svh; padding-top: 5rem; padding-bottom: 2.25rem; }
+.capa .capa-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; -webkit-mask: none; mask: none; }
+.capa::before { content: ""; display: block; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #2a1208 4%, color-mix(in srgb, #2a1208 80%, transparent) 40%, transparent 68%); }
+.capa .capa-texto { text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+.capa-botoes a { text-shadow: none; }
+@media (min-width: 960px) {
+  .capa { align-items: center; }
+  .capa .capa-foto { inset: 0 0 0 auto; width: 55%; object-position: 50% 15%; -webkit-mask: linear-gradient(90deg, transparent, #000 30%); mask: linear-gradient(90deg, transparent, #000 30%); }
+  .capa::before { background: none; }
+}
+@media (max-width: 959px) and (max-height: 500px) { .capa .capa-texto { max-width: 60%; } .capa::before { background: linear-gradient(90deg, #2a1208 45%, transparent); } }
+@media (min-width: 960px) { .capa { --e-fundo: #5a2815; } }
+.cima { --e-fundo: #8c3b20; }
+.cima[data-rolou], .cima:has([aria-expanded="true"]) { background: var(--e-fundo); border-bottom-color: var(--e-linha); }
