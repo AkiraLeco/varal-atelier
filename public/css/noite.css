@@ -35,3 +35,13 @@ body { background: var(--e-fundo); }
 @media (min-width: 960px) { .capa .capa-foto { width: 64%; } .capa::before { background: linear-gradient(0deg, var(--e-fundo), transparent 22%), linear-gradient(90deg, var(--e-fundo) 37%, color-mix(in srgb, var(--e-fundo) 60%, transparent) 55%, transparent 80%); } }
 
 .rodape-aviso a { display: inline-flex; align-items: center; min-height: 44px; color: var(--e-letra); text-underline-offset: 4px; }
+
+/* Proposta dos 10 pontos: cor da marca no topo e na capa, título maior, um botão. */
+.cima, .capa { --e-fundo: #8c3b20; --e-letra: #fffaf2; --e-apagado: #f1e6dc; --e-linha: #b5654a; --e-destaque: #ffe2b8; --e-no-destaque: #2a1005; }
+.capa .capa-titulo { font-size: clamp(2.6rem, 6vw, 6rem); line-height: 1.02; }
+.capa .capa-frase { color: var(--e-letra); }
+.capa-preco { margin: 1.25rem 0 0; font-size: 1.125rem; }
+.capa-preco strong { color: var(--e-destaque); white-space: nowrap; }
+.como ol li { background: none; border-width: 1px 0 0; border-radius: 0; padding-inline: 0; }
+/* O resto do site usa o mesmo destaque da capa. */
+:root { --e-destaque: #ffe2b8; --e-no-destaque: #2a1005; }
